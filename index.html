@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Nova Store — digital products and subscriptions, order via WhatsApp.">
+<title>Nova Store</title>
+<link rel="icon" href="images/logo-mark.jpg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nova Store">
+<meta property="og:title" content="Nova Store — منتجات رقمية بلا حدود">
+<meta property="og:description" content="وجهتك للخدمات والمنتجات الرقمية المميزة. أسعار واضحة، تعامل شفاف ومضمون، ودعم ومتابعة للعملاء.">
+<meta property="og:url" content="https://hachemi-digital-store.vercel.app/">
+<meta property="og:image" content="https://hachemi-digital-store.vercel.app/images/logo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nova Store — منتجات رقمية بلا حدود">
+<meta name="twitter:description" content="وجهتك للخدمات والمنتجات الرقمية المميزة.">
+<meta name="twitter:image" content="https://hachemi-digital-store.vercel.app/images/logo.jpg">
+<style>
+:root{--bg:#04010d;--panel:#0b0620;--panel2:#130b33;--text:#f6f4ff;--muted:#a7a3cc;--line:#2b2760;--purple:#a855f7;--violet:#7c3aed;--magenta:#d946ef;--cyan:#38bdf8;--radius:20px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic",Arial,sans-serif;background:radial-gradient(820px 460px at 88% -6%,rgba(147,51,234,.55),transparent 62%),radial-gradient(680px 520px at -8% 22%,rgba(109,40,217,.42),transparent 58%),radial-gradient(760px 500px at 55% 115%,rgba(168,85,247,.28),transparent 62%),var(--bg);color:var(--text);min-height:100vh;padding-bottom:86px}
+a{color:inherit}button,input{font:inherit}:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.wrap{width:min(1180px,100% - 28px);margin-inline:auto}
+header{position:sticky;top:0;z-index:30;backdrop-filter:blur(16px);background:rgba(4,1,13,.9);border-bottom:1px solid rgba(168,85,247,.25)}
+.bar{display:flex;align-items:center;gap:12px;padding:12px 0}
+.iconbtn{width:42px;height:42px;flex:0 0 42px;border-radius:50%;border:1px solid transparent;background:transparent;color:var(--text);display:grid;place-items:center;cursor:pointer;position:relative}
+.iconbtn:hover{background:rgba(168,85,247,.14)}
+.iconbtn svg{width:23px;height:23px}
+.badge{position:absolute;top:-2px;inset-inline-end:-2px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:linear-gradient(135deg,var(--purple),var(--magenta));color:#fff;font-size:.72rem;font-weight:900;display:grid;place-items:center}
+.brand{display:flex;align-items:center;gap:11px;margin-inline:auto;text-decoration:none}
+.logo{width:58px;height:58px;flex:0 0 58px;border-radius:16px;overflow:hidden;border:1px solid rgba(168,85,247,.65);box-shadow:0 10px 28px rgba(147,51,234,.55);background:#0b0620}
+.logo img{width:100%;height:100%;object-fit:cover;display:block}
+.brandtext{line-height:1.05;text-align:start}
+.brandname{font-size:clamp(1.45rem,5vw,2rem);font-weight:900;font-style:italic;letter-spacing:.2px;white-space:nowrap}
+.brandname .store{background:linear-gradient(90deg,var(--purple),var(--magenta));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tagline{color:var(--muted);font-size:.82rem;font-weight:700;margin-top:3px;white-space:nowrap}
+.langs{display:flex;justify-content:center;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;padding:4px;gap:2px;width:fit-content;margin:14px auto 0}
+.langs button{border:0;background:transparent;color:var(--muted);padding:7px 14px;border-radius:999px;cursor:pointer;font-weight:800;font-size:.88rem}
+.langs button[aria-pressed="true"]{background:linear-gradient(135deg,var(--violet),var(--purple));color:#fff}
+.hero{margin-top:18px;border-radius:26px;overflow:hidden;position:relative;border:1px solid rgba(168,85,247,.45);background:radial-gradient(560px 340px at 84% 8%,rgba(147,51,234,.65),transparent 62%),radial-gradient(460px 340px at 4% 108%,rgba(109,40,217,.55),transparent 60%),linear-gradient(125deg,#12042e,#05010f 58%,#1c053f);box-shadow:0 24px 60px rgba(124,58,237,.35)}
+.hero-in{display:grid;grid-template-columns:1.05fr .95fr;gap:10px;align-items:center;padding:34px 30px 30px}
+.hero .welcome{font-size:clamp(1.05rem,3vw,1.4rem);font-weight:800;margin:0 0 6px}
+.hero h1{font-size:clamp(2.3rem,7vw,4rem);font-weight:900;font-style:italic;margin:0;line-height:1.05}
+.hero h1 .store{background:linear-gradient(90deg,var(--purple),var(--magenta));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{color:#d8d3f5;font-size:clamp(.98rem,2.6vw,1.18rem);line-height:1.75;margin:14px 0 22px;max-width:430px}
+.cta{display:inline-flex;align-items:center;gap:9px;background:linear-gradient(135deg,var(--violet),var(--purple) 60%,var(--magenta));color:#fff;text-decoration:none;font-weight:900;border-radius:999px;padding:13px 26px;box-shadow:0 14px 32px rgba(168,85,247,.45)}
+.cta:hover{filter:brightness(1.1)}
+.voicebar{margin:0 0 18px;display:flex;align-items:center;gap:13px;max-width:430px;border:1px solid rgba(168,85,247,.55);background:rgba(19,11,51,.72);border-radius:999px;padding:9px 16px 9px 9px}
+[dir="rtl"] .voicebar{padding:9px 9px 9px 16px}
+.voiceplay{flex:none;width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;color:#fff;font-size:1.05rem;background:linear-gradient(135deg,var(--violet),var(--magenta));box-shadow:0 10px 24px rgba(217,70,239,.45);display:grid;place-items:center}
+.voicemid{flex:1;min-width:0}
+.voicelabel{font-weight:900;font-size:.92rem;margin-bottom:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.voicewave{display:flex;align-items:center;gap:2.5px;height:22px;cursor:pointer}
+.voicewave span{flex:1;border-radius:99px;background:rgba(216,180,254,.35);min-height:4px}
+.voicewave span.on{background:linear-gradient(180deg,var(--purple),var(--magenta))}
+.voicetime{flex:none;font-weight:800;color:var(--muted);font-size:.85rem;direction:ltr}
+@media(max-width:760px){.voicebar{margin-inline:auto}}
+
+.hero-art{position:relative;min-height:250px;display:grid;place-items:center}
+.hero-logo{width:min(365px,94%);border-radius:22px;border:1px solid rgba(168,85,247,.55);box-shadow:0 30px 70px rgba(124,58,237,.55);position:relative;z-index:2;display:block}
+.laptop{width:min(300px,78%);aspect-ratio:16/10;background:linear-gradient(160deg,#1e1b4b,#0b0930);border:2px solid rgba(168,85,247,.65);border-radius:14px;display:grid;place-items:center;box-shadow:0 30px 60px rgba(0,0,0,.55),0 0 70px rgba(168,85,247,.5);position:relative;z-index:2}
+.laptop .n{font-size:4.6rem;font-weight:900;font-style:italic;background:linear-gradient(135deg,#fff,var(--purple) 60%,var(--magenta));-webkit-background-clip:text;background-clip:text;color:transparent}
+.laptop::after{content:"";position:absolute;left:-9%;right:-9%;bottom:-17px;height:13px;border-radius:0 0 18px 18px;background:linear-gradient(180deg,#312e81,#171238);border:1px solid rgba(168,85,247,.5)}
+.orbit{position:absolute;width:min(430px,96%);aspect-ratio:2.4;border:2px solid rgba(217,70,239,.55);border-radius:50%;transform:rotate(-9deg);bottom:6%}
+.chip{position:absolute;z-index:3;width:62px;height:62px;border-radius:17px;display:grid;place-items:center;background:linear-gradient(160deg,#221a52,#0d0a33);border:1px solid rgba(168,85,247,.6);box-shadow:0 16px 34px rgba(0,0,0,.5);animation:float 5s ease-in-out infinite}
+.chip svg{width:30px;height:30px}
+.chip.c1{top:2%;inset-inline-start:6%;color:#38bdf8}
+.chip.c2{top:-2%;inset-inline-end:10%;color:#e9d5ff;animation-delay:.8s}
+.chip.c3{bottom:16%;inset-inline-start:-1%;color:var(--purple);animation-delay:1.6s}
+.chip.c4{bottom:8%;inset-inline-end:0;color:#f0abfc;animation-delay:2.3s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.dots{display:flex;gap:7px;justify-content:center;padding:0 0 16px}
+.dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.3)}
+.dots i:first-child{background:var(--purple);box-shadow:0 0 10px var(--purple)}
+.services{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 0;margin:16px 0 12px;border:1px solid rgba(168,85,247,.45);border-radius:18px;background:rgba(19,11,51,.75);padding:13px 10px}
+.services span{display:inline-flex;align-items:center;gap:9px;padding:2px 20px;font-weight:800;font-size:.98rem}
+.services span+span{border-inline-start:1px solid rgba(168,85,247,.4)}
+.services svg{width:24px;height:24px;color:var(--purple)}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin:0 0 12px}
+.trust span{display:flex;align-items:center;justify-content:center;gap:11px;text-align:center;background:linear-gradient(180deg,rgba(124,58,237,.22),rgba(19,11,51,.85));border:1px solid rgba(168,85,247,.45);color:#ede9fe;border-radius:18px;padding:16px 12px;font-size:.95rem;font-weight:800;line-height:1.55}
+.trust svg{width:30px;height:30px;flex:0 0 30px;color:var(--purple)}
+.slogan{display:flex;align-items:center;justify-content:center;gap:14px;text-align:center;border:1.5px solid var(--purple);border-radius:18px;padding:17px 16px;font-size:clamp(1.05rem,3.4vw,1.35rem);font-weight:900;background:radial-gradient(420px 120px at 50% 130%,rgba(147,51,234,.75),transparent 70%),linear-gradient(120deg,#1c053f,#0b0620);box-shadow:0 16px 40px rgba(124,58,237,.4);margin-bottom:4px}
+.slogan svg{width:34px;height:34px;flex:0 0 34px;color:var(--purple)}
+@media(max-width:560px){.trust{grid-template-columns:1fr}.services span{padding:2px 12px;font-size:.9rem}}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:30px 0 14px}
+.sectionhead h2{font-size:clamp(1.25rem,4vw,1.6rem);margin:0;display:flex;align-items:center;gap:10px}
+.sectionhead h2::before{content:"";width:5px;height:26px;border-radius:99px;background:linear-gradient(180deg,var(--purple),var(--magenta))}
+.showall{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--muted);border-radius:999px;padding:8px 15px;cursor:pointer;font-weight:800;font-size:.88rem;display:inline-flex;gap:7px;align-items:center}
+.showall:hover{color:#fff;border-color:var(--purple)}
+.catgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:11px}
+.catcard{border:1px solid var(--line);background:linear-gradient(180deg,var(--panel2),var(--panel));color:var(--text);border-radius:18px;padding:17px 8px 14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px;font-weight:800;font-size:.92rem;transition:transform .15s ease,border-color .15s ease}
+.catcard svg{width:34px;height:34px}
+.catcard:hover{transform:translateY(-2px)}
+.catcard[aria-pressed="true"]{border-color:var(--purple);background:linear-gradient(180deg,rgba(124,58,237,.4),rgba(168,85,247,.14));box-shadow:0 12px 28px rgba(124,58,237,.35)}
+.search{width:100%;padding:15px 18px;border-radius:16px;border:1px solid var(--line);background:rgba(13,13,43,.92);color:var(--text);font-size:1rem;margin-top:4px}
+.search::placeholder{color:#7c78a8}
+.count{color:var(--muted);margin:12px 2px 0;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;padding:16px 0 46px}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid rgba(168,85,247,.28);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .16s ease,border-color .16s ease}
+.card:hover{transform:translateY(-3px);border-color:var(--purple)}
+.tile{height:190px;background:#07072a;position:relative;overflow:hidden}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.bestseller{position:absolute;top:10px;inset-inline-start:10px;z-index:2;background:linear-gradient(135deg,var(--violet),var(--magenta));color:#fff;font-size:.76rem;font-weight:900;border-radius:999px;padding:5px 11px;box-shadow:0 8px 20px rgba(217,70,239,.45)}
+.faq{display:grid;gap:11px;padding-bottom:44px}
+.faq details{border:1px solid rgba(168,85,247,.4);border-radius:16px;background:linear-gradient(180deg,rgba(124,58,237,.16),rgba(19,11,51,.85));padding:4px 18px}
+.faq summary{cursor:pointer;font-weight:900;padding:13px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--purple);font-size:1.3rem;font-weight:900}
+.faq details[open] summary::after{content:"−"}
+.faq p{color:var(--muted);line-height:1.75;margin:0 0 15px}
+.body{padding:15px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cat{color:#c084fc;font-size:.76rem;font-weight:900;text-transform:uppercase;letter-spacing:.05em}
+.card h3{font-size:1.04rem;line-height:1.35;margin:0;overflow-wrap:anywhere}
+.desc{color:var(--muted);line-height:1.6;margin:0;font-size:.9rem;flex:1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.warranty{display:inline-flex;align-items:center;gap:7px;width:fit-content;background:rgba(168,85,247,.12);border:1px solid rgba(168,85,247,.35);color:#ede9fe;border-radius:999px;padding:5px 11px;font-size:.82rem;font-weight:800}
+.warranty svg{width:15px;height:15px;color:var(--purple)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-top:5px}
+.price{font-size:1.22rem;font-weight:900;color:#e9d5ff;white-space:nowrap}
+.price small{font-size:.8rem;color:var(--purple);font-weight:900}
+.actions{display:flex;gap:8px;align-items:center}
+.buy{border:0;cursor:pointer;font:inherit;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--violet),var(--purple) 60%,var(--magenta));color:#fff;text-decoration:none;font-weight:900;border-radius:12px;padding:11px 18px;box-shadow:0 10px 24px rgba(168,85,247,.35)}
+.buy:hover{filter:brightness(1.1)}
+.addcart{width:43px;height:43px;border-radius:50%;border:1.5px solid var(--purple);background:rgba(168,85,247,.1);color:#e9d5ff;display:grid;place-items:center;cursor:pointer}
+.addcart svg{width:20px;height:20px}
+.addcart[aria-pressed="true"]{background:linear-gradient(135deg,var(--violet),var(--purple));color:#fff}
+.detailsbtn{display:flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid rgba(168,85,247,.65);color:#e9d5ff;text-decoration:none;font-weight:900;border-radius:12px;padding:10px 14px;background:rgba(168,85,247,.08)}
+.detailsbtn:hover{background:rgba(168,85,247,.2)}
+.tile a{display:block;height:100%}
+.card h3 a{text-decoration:none}
+.card h3 a:hover{color:#d8b4fe}
+#detail{display:none;padding:22px 0 50px}
+body.detail-open #detail{display:block}
+body.detail-open .hero,body.detail-open .services,body.detail-open .trust,body.detail-open .slogan,body.detail-open #categories,body.detail-open #products,body.detail-open #faq{display:none}
+.backbtn{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(168,85,247,.55);background:rgba(168,85,247,.1);color:#ede9fe;border-radius:999px;padding:10px 18px;font-weight:900;cursor:pointer;margin-bottom:18px}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.detail-img{position:relative;border-radius:24px;overflow:hidden;border:1px solid rgba(168,85,247,.5);background:#07072a;box-shadow:0 24px 60px rgba(124,58,237,.4)}
+.detail-img img{width:100%;height:auto;max-height:460px;object-fit:contain;display:block}
+.detail-info{display:flex;flex-direction:column;gap:14px}
+.detail-info h2{font-size:clamp(1.6rem,5vw,2.4rem);margin:0;line-height:1.25}
+.detail-desc{color:var(--muted);line-height:1.85;font-size:1.02rem;margin:0}
+.detail-box{border:1px solid rgba(168,85,247,.45);border-radius:18px;background:linear-gradient(180deg,rgba(124,58,237,.2),rgba(19,11,51,.85));padding:16px 18px;display:grid;gap:11px}
+.detail-box .line{display:flex;justify-content:space-between;gap:14px;align-items:center}
+.detail-box .k{color:var(--muted);font-weight:800}
+.detail-box .v{font-weight:900;text-align:end}
+.detail-price{font-size:1.7rem;font-weight:900;color:#e9d5ff}
+.detail-price small{font-size:.9rem;color:var(--purple)}
+.detail-actions{display:flex;gap:11px;align-items:center}
+.detail-actions .buy{flex:1;padding:15px 18px;font-size:1.05rem;border-radius:14px}
+.detail-actions .addcart{width:54px;height:54px}
+.related-title{margin:34px 0 4px;font-size:1.3rem}
+@media(max-width:760px){.detail-grid{grid-template-columns:1fr}}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:50px 18px;border:1px dashed var(--line);border-radius:var(--radius)}
+footer{border-top:1px solid rgba(168,85,247,.22);padding:24px 0 30px;color:var(--muted);text-align:center;line-height:1.7}
+.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(8,8,34,.94);backdrop-filter:blur(16px);border-top:1px solid rgba(168,85,247,.35)}
+.bottomnav .in{width:min(720px,100%);margin-inline:auto;display:grid;grid-template-columns:repeat(5,1fr)}
+.bottomnav button,.bottomnav a{border:0;background:transparent;color:var(--muted);text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 2px 9px;font-size:.76rem;font-weight:800;cursor:pointer;position:relative}
+.bottomnav svg{width:23px;height:23px}
+.bottomnav .active{color:var(--purple)}
+.bottomnav .active::after{content:"";position:absolute;bottom:0;width:44px;height:3px;border-radius:99px;background:linear-gradient(90deg,var(--violet),var(--magenta))}
+.bottomnav .badge{top:2px;inset-inline-end:calc(50% - 24px)}
+.bottomnav .badge:empty{display:none}
+.sheet-backdrop{position:fixed;inset:0;z-index:50;background:rgba(2,0,10,.72);backdrop-filter:blur(6px);display:grid;place-items:end center;padding:16px}
+.sheet-backdrop[hidden]{display:none}
+.sheet{width:min(440px,100%);background:linear-gradient(180deg,#1b0b42,#0b0620);border:1px solid rgba(168,85,247,.6);border-radius:24px;padding:22px;box-shadow:0 30px 80px rgba(0,0,0,.65);text-align:center}
+.sheet h2{margin:0 0 6px;font-size:1.35rem}
+.sheet p{margin:0 0 18px;color:var(--muted);line-height:1.65}
+.sheet .channel{width:100%;border:0;cursor:pointer;border-radius:15px;padding:15px 18px;font-weight:900;font-size:1.02rem;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:10px}
+.sheet .channel.whatsapp{background:#22c55e;color:#fff}
+.sheet .channel.cancel{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.sheet .channel:hover{filter:brightness(1.06)}
+.toast{position:fixed;bottom:96px;left:50%;transform:translate(-50%,16px);background:#1e1b4b;border:1px solid var(--purple);color:#fff;border-radius:999px;padding:11px 20px;font-weight:800;opacity:0;pointer-events:none;transition:.25s;z-index:40;box-shadow:0 16px 40px rgba(0,0,0,.5);max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:760px){
+ .hero-in{grid-template-columns:1fr;padding:26px 20px 8px;text-align:center}
+ .hero .sub{margin-inline:auto}
+ .hero-art{min-height:215px}
+ .grid{grid-template-columns:repeat(2,1fr);gap:11px}
+ .tile{height:118px}
+ .body{padding:12px}
+ .card h3{font-size:.94rem}
+ .desc{font-size:.82rem;-webkit-line-clamp:2}
+ .row{flex-direction:column;align-items:stretch}
+ .actions{justify-content:space-between}
+ .buy{flex:1;padding:10px 8px}
+ .price{font-size:1.08rem}
+ .catgrid{grid-template-columns:repeat(3,1fr)}
+ .tagline{display:none}
+ .brand{margin-inline-start:0}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <button class="iconbtn" id="menuBtn" type="button" aria-label="Categories"></button>
+  <a class="brand" href="#" id="brandLink">
+    <span class="logo"><img src="images/logo-mark.jpg" alt="Nova Store"></span>
+    <span class="brandtext"><span class="brandname">Nova <span class="store">Store</span></span><span class="tagline" id="tagline"></span></span>
+  </a>
+  <button class="iconbtn" id="searchBtn" type="button" aria-label="Search"></button>
+  <button class="iconbtn" id="cartBtn" type="button" aria-label="Cart"></button>
+</div></header>
+<main class="wrap">
+  <nav class="langs" aria-label="Language">
+    <button type="button" data-lang="en">English</button>
+    <button type="button" data-lang="fr">Français</button>
+    <button type="button" data-lang="ar">العربية</button>
+  </nav>
+  <section class="hero">
+    <div class="hero-in">
+      <div>
+        <div class="voicebar">
+          <button type="button" class="voiceplay" id="voicePlay" aria-label="Play">▶</button>
+          <div class="voicemid">
+            <div class="voicewave" id="voiceWave"></div>
+          </div>
+          <div class="voicetime" id="voiceTime">0:00 / 0:14</div>
+          <audio id="voiceAudio" src="audio/welcome.mp3" preload="metadata"></audio>
+        </div>
+        <h1>Nova <span class="store">Store</span></h1>
+        <p class="sub" id="subtitle"></p>
+        <a class="cta" href="#products" id="cta"></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit"></div>
+        <img class="hero-logo" src="images/logo.jpg" alt="Nova Store — منتجات رقمية بلا حدود">
+      </div>
+    </div>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+  </section>
+  <div class="services" id="services"></div>
+  <div class="trust" id="trust"></div>
+  <div class="slogan" id="slogan"></div>
+  <section id="categories">
+    <div class="sectionhead"><h2 id="catsTitle"></h2><button class="showall" type="button" id="showAllCats"></button></div>
+    <div class="catgrid" id="cats"></div>
+  </section>
+  <section id="products">
+    <div class="sectionhead"><h2 id="productsTitle"></h2><button class="showall" type="button" id="showAllProducts"></button></div>
+    <label class="sr" for="search" id="searchLabel"></label>
+    <input class="search" id="search" type="search" autocomplete="off">
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="grid" id="grid"></div>
+  </section>
+  <section id="detail"></section>
+  <section id="faq">
+    <div class="sectionhead"><h2 id="faqTitle"></h2></div>
+    <div class="faq" id="faqList"></div>
+  </section>
+</main>
+<footer><div class="wrap" id="footer"></div></footer>
+<nav class="bottomnav" aria-label="Main"><div class="in" id="bottomnav"></div></nav>
+<div class="sheet-backdrop" id="orderSheet" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="orderSheetTitle">
+    <h2 id="orderSheetTitle"></h2>
+    <p id="orderSheetSub"></p>
+    <button type="button" class="channel whatsapp" id="orderWhatsApp"></button>
+    <button type="button" class="channel cancel" id="orderCancel"></button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+const WHATSAPP="213556694733";
+const ICONS={
+menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>',
+cart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.2a1.6 1.6 0 0 0 1.6 1.3h7.9a1.6 1.6 0 0 0 1.6-1.3L20.5 7H6"/></svg>',
+home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>',
+grid:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>',
+chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-5.2A8 8 0 1 1 21 12Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" stroke-width="2.8"/></svg>',
+sparkles:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4Z"/><path d="M19 15.5l.8 2.2 2.2.8-2.2.8L19 21.5l-.8-2.2-2.2-.8 2.2-.8Z"/></svg>',
+play:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9.5 5 2.5-5 2.5Z" fill="currentColor" stroke="none"/></svg>',
+briefcase:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2.5"/><path d="M9 8V6a3 3 0 0 1 3-3v0a3 3 0 0 1 3 3v2M3 13h18"/></svg>',
+code:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>',
+gamepad:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8h10a5 5 0 0 1 5 5c0 2.2-1.8 4-4 4-1.2 0-2.3-.5-3-1.4H9C8.3 16.5 7.2 17 6 17c-2.2 0-4-1.8-4-4a5 5 0 0 1 5-5Z"/><path d="M7.5 11v4M5.5 13h4"/><path d="M15.5 11.5h.01M18 14h.01" stroke-width="2.8"/></svg>',
+book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>',
+shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.5V11c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V5.5Z"/><path d="m9 11.5 2.2 2.2L15.5 9.5"/></svg>',
+check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>',
+chip:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="7" width="10" height="10" rx="2"/><rect x="10.5" y="10.5" width="3" height="3"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg>',
+film:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 5v14M17 5v14M3 10h4M3 14h4M17 10h4M17 14h4"/></svg>',
+phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>',
+bolt:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5Z"/></svg>',
+headset:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13a8 8 0 0 1 16 0"/><rect x="2.5" y="13" width="4" height="7" rx="2"/><rect x="17.5" y="13" width="4" height="7" rx="2"/><path d="M20 20a3 3 0 0 1-3 2h-3"/></svg>',
+heart:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.7-10-9.3C.4 8.6 2.4 5 5.8 5c2 0 3.4 1.1 4.2 2.4h4C14.8 6.1 16.2 5 18.2 5c3.4 0 5.4 3.6 3.8 6.7C19.5 16.3 12 21 12 21Z" transform="scale(.92) translate(1,0)"/></svg>',
+layers:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5Z"/><path d="m3 13 9 5 9-5"/></svg>'
+};
+const CAT_ICONS={all:"layers",ai:"sparkles",video:"play",productivity:"briefcase",dev:"code",entertainment:"gamepad",education:"book"};
+const CAT_COLORS={all:"#c084fc",ai:"#a855f7",video:"#f472b6",productivity:"#38bdf8",dev:"#818cf8",entertainment:"#e879f9",education:"#34d399"};
+const UI={
+en:{tagline:"— Digital products without limits —",welcome:"Welcome to",subtitle:"Your destination for premium digital services and products.",cta:"Browse the store",voice:"🎙️ A voice message from Nova Store",services:["AI","Software","Entertainment","Digital Services"],trust:["Clear, fair prices","Transparent, guaranteed dealing","Customer support and follow-up"],slogan:"Your trust is our priority, your satisfaction is our goal.",catsTitle:"Main categories",productsTitle:"Featured products",showAll:"View all",search:"Search products…",all:"All",count:n=>n+(n===1?" product":" products"),buy:"Buy",warranty:"Warranty",empty:"No products match your search.",footer:"We may not be the best, but we strive to be.",nav:["Home","Categories","Search","Cart","Contact"],orderVia:"Order via",orderViaSub:"Choose where to send your order. Your order is copied too — paste it in the chat if it does not appear.",viaTikTok:"TikTok — @haxmi0_01",viaInstagram:"Instagram — @siin0_02",viaWhatsApp:"WhatsApp",cancel:"Cancel",copied:"Order copied — paste it in the chat if it does not appear",bestseller:"🔥 Best seller",details:"Details",category:"Category",back:"Back to store",related:"Related products",faqTitle:"Frequently asked questions",faq:[["How do I order?", "Easy: press Buy, send the message, we confirm availability and payment, and that’s it."], ["How long does activation take?", "Usually it doesn’t take long: once payment is confirmed we activate it for you, and if there is any delay we will tell you upfront."], ["How does the warranty work?", "If the product stops working while it is still under warranty, message us on WhatsApp and we will sort it out: repair or replacement."]],added:"Added to cart",removed:"Removed from cart",cartEmpty:"Your cart is empty. Add a product first.",cartMsg:(lines,total)=>"Hello 👋\nI would like to order:\n"+lines+"\nTotal: "+total+" DZD\nPlease confirm availability and the payment method.",hello:"Hello 👋\nI have a question about your products."},
+fr:{tagline:"— Produits numériques sans limites —",welcome:"Bienvenue chez",subtitle:"Votre destination pour des services et produits numériques premium.",cta:"Parcourir la boutique",voice:"🎙️ Un message vocal de Nova Store",services:["IA","Logiciels","Divertissement","Services numériques"],trust:["Prix clairs et justes","Échanges transparents et garantis","Assistance et suivi clients"],slogan:"Votre confiance est notre priorité, votre satisfaction notre objectif.",catsTitle:"Catégories principales",productsTitle:"Produits en vedette",showAll:"Tout afficher",search:"Rechercher un produit…",all:"Tous",count:n=>n+(n===1?" produit":" produits"),buy:"Acheter",warranty:"Garantie",empty:"Aucun produit ne correspond à votre recherche.",footer:"Nous ne sommes peut-être pas les meilleurs, mais nous nous efforçons de le devenir.",nav:["Accueil","Catégories","Recherche","Panier","Contact"],orderVia:"Commander via",orderViaSub:"Choisissez où envoyer votre commande. Elle est aussi copiée — collez-la dans la conversation si elle n’apparaît pas.",viaTikTok:"TikTok — @haxmi0_01",viaInstagram:"Instagram — @siin0_02",viaWhatsApp:"WhatsApp",cancel:"Annuler",copied:"Commande copiée — collez-la dans la conversation si elle n’apparaît pas",bestseller:"🔥 Meilleure vente",details:"Détails",category:"Catégorie",back:"Retour à la boutique",related:"Produits similaires",faqTitle:"Questions fréquentes",faq:[["Comment commander ?", "C’est simple : appuyez sur Acheter, envoyez le message, nous confirmons la disponibilité et le paiement, et c’est tout."], ["Combien de temps prend l’activation ?", "En général, c’est rapide : dès le paiement confirmé, nous activons votre produit, et en cas de retard nous vous prévenons dès le début."], ["Comment fonctionne la garantie ?", "Si le produit cesse de fonctionner pendant la garantie, écrivez-nous sur WhatsApp et nous trouverons une solution : réparation ou remplacement."]],added:"Ajouté au panier",removed:"Retiré du panier",cartEmpty:"Votre panier est vide. Ajoutez d’abord un produit.",cartMsg:(lines,total)=>"Bonjour 👋\nJe souhaite commander :\n"+lines+"\nTotal : "+total+" DZD\nVeuillez confirmer la disponibilité et le mode de paiement, s’il vous plaît.",hello:"Bonjour 👋\nJ’ai une question sur vos produits."},
+ar:{tagline:"— منتجات رقمية بلا حدود —",welcome:"مرحباً بك في",subtitle:"وجهتك للخدمات والمنتجات الرقمية المميزة",cta:"تصفح المتجر",voice:"🎙️ رسالة صوتية من Nova Store",services:["AI","Software","Entertainment","Digital Services"],trust:["أسعار واضحة ومناسبة","تعامل شفاف ومضمون","دعم ومتابعة للعملاء"],slogan:"ثقتكم أولويتنا، ورضاكم هدفنا.",catsTitle:"الأقسام الرئيسية",productsTitle:"أبرز المنتجات",showAll:"عرض الكل",search:"ابحث عن منتج…",all:"الكل",count:n=>n+" منتج",buy:"شراء",warranty:"الضمان",empty:"لا توجد منتجات تطابق بحثك.",footer:"لسنا الأفضل لكنّنا نسعى لنكون كذلك",nav:["الرئيسية","الأقسام","بحث","السلة","تواصل"],orderVia:"اطلب عبر",orderViaSub:"اختر وين تبعث طلبك. الطلب يتنسخ ثاني — إذا ما بانش في المحادثة، الصقو.",viaTikTok:"تيكتوك — @haxmi0_01",viaInstagram:"إنستغرام — @siin0_02",viaWhatsApp:"واتساب",cancel:"إلغاء",copied:"الطلب تنسخ — إذا ما بانش، الصقو في المحادثة",bestseller:"🔥 الأكثر مبيعاً",details:"التفاصيل",category:"القسم",back:"رجوع للمتجر",related:"منتجات مشابهة",faqTitle:"الأسئلة الشائعة",faq:[["كيفاش نطلب؟", "ساهلة: اضغط «شراء»، ابعث الرسالة، نأكدولك التوفر والدفع، وخلاص."], ["شحال يدوم التفعيل؟", "ما يطوّلش عادة، غير يتأكد الدفع نفعّلولك، وإذا كاين تأخير نقولولك من الأول."], ["الضمان كيفاش يخدم؟", "إذا حبس المنتج ومدة الضمان ما زالت، ابعثلنا في واتساب ونلقاو حل: إصلاح ولا تعويض."]],added:"تزاد في السلة",removed:"تنحى من السلة",cartEmpty:"سلتك فارغة، زيد منتج أولاً.",cartMsg:(lines,total)=>"السلام عليكم 👋\nحاب نطلب:\n"+lines+"\nالمجموع: "+total+" دج\nأكدلي التوفر وطريقة الدفع من فضلك.",hello:"السلام عليكم 👋\nعندي سؤال على منتجاتكم."}
+};
+const CATS={
+ai:{en:"AI",fr:"IA",ar:"ذكاء اصطناعي"},
+video:{en:"Video & Design",fr:"Vidéo et design",ar:"فيديو وتصميم"},
+productivity:{en:"Productivity",fr:"Productivité",ar:"إنتاجية"},
+dev:{en:"Developers",fr:"Développeurs",ar:"مطورين"},
+entertainment:{en:"Entertainment",fr:"Divertissement",ar:"ترفيه"},
+education:{en:"Education",fr:"Éducation",ar:"تعليم"}
+};
+const WARRANTY={
+none:{en:"No warranty",fr:"Sans garantie",ar:"بدون ضمان",msg:{en:"none",fr:"aucune",ar:"بدون ضمان"}},
+h12:{en:"12-hour warranty",fr:"Garantie de 12 heures",ar:"ضمان 12 ساعة",msg:{en:"12 hours",fr:"12 heures",ar:"12 ساعة"}},
+d20:{en:"20-day warranty",fr:"Garantie de 20 jours",ar:"ضمان 20 يوماً",msg:{en:"20 days",fr:"20 jours",ar:"20 يوماً"}},
+h24:{en:"24-hour warranty",fr:"Garantie de 24 heures",ar:"ضمان 24 ساعة",msg:{en:"24 hours",fr:"24 heures",ar:"24 ساعة"}},
+d1:{en:"1-day warranty",fr:"Garantie d’1 jour",ar:"ضمان يوم واحد",msg:{en:"1 day",fr:"1 jour",ar:"يوم واحد"}},
+d5:{en:"5-day warranty",fr:"Garantie de 5 jours",ar:"ضمان 5 أيام",msg:{en:"5 days",fr:"5 jours",ar:"5 أيام"}},
+full:{en:"Full-duration warranty",fr:"Garantie pendant toute la durée",ar:"ضمان كامل المدة",msg:{en:"full duration",fr:"toute la durée",ar:"كامل المدة"}},
+included:{en:"Warranty included",fr:"Garantie incluse",ar:"مع ضمان",msg:{en:"included",fr:"incluse",ar:"موجود"}},
+d25:{en:"25-day warranty",fr:"Garantie de 25 jours",ar:"ضمان 25 يوماً",msg:{en:"25 days",fr:"25 jours",ar:"25 يوماً"}},
+noneNW:{en:"No warranty (NW)",fr:"Sans garantie (NW)",ar:"بدون ضمان (NW)",msg:{en:"none (NW)",fr:"aucune (NW)",ar:"بدون ضمان (NW)"}},
+d30:{en:"30-day warranty",fr:"Garantie de 30 jours",ar:"ضمان 30 يوماً",msg:{en:"30 days",fr:"30 jours",ar:"30 يوماً"}}
+};
+const PRODUCTS=[
+{name:"Gemini PLUS 12M (Need card)",price:1500,cat:"ai",w:"none",icon:"googlegemini",mono:"Ge",img:"images/6.png",desc:{ar:"مساعد Google للكتابة والبحث والتحليل والبرمجة لمدة 12 شهراً، ويحتاج بطاقة للتفعيل.",en:"Google’s assistant for writing, research, analysis and coding for 12 months; a card is required for activation.",fr:"L’assistant de Google pour l’écriture, la recherche, l’analyse et la programmation pendant 12 mois ; une carte est requise pour l’activation."}},
+{name:"ChatGPT Plus (Apple Pay) (iCloud)",price:2000,cat:"ai",w:"h12",icon:null,mono:"GPT",img:"images/7.png",desc:{ar:"اشتراك ChatGPT Plus للمحادثة والكتابة والتحليل وإنشاء المحتوى.",en:"ChatGPT Plus subscription for conversation, writing, analysis and content creation.",fr:"Abonnement ChatGPT Plus pour la conversation, l’écriture, l’analyse et la création de contenu."}},
+{name:"ChatGPT — Slot GPT TEAM 30D",price:4500,cat:"ai",w:"d20",icon:null,mono:"GPT",img:"images/8.png",desc:{ar:"مقعد في خطة ChatGPT Team لمدة 30 يوماً للعمل الجماعي بأدوات ذكاء اصطناعي متقدمة.",en:"A seat on the ChatGPT Team plan for 30 days, for teamwork with advanced AI tools.",fr:"Une place sur le forfait ChatGPT Team pendant 30 jours, pour travailler en équipe avec des outils d’IA avancés."}},
+{name:"ChatGPT Plus 1M (PIX--Visa card)",price:2200,cat:"ai",w:"h24",icon:null,mono:"GPT",img:"images/9.png",desc:{ar:"اشتراك ChatGPT Plus لمدة شهر للكتابة والبرمجة والتحليل وإنشاء الصور.",en:"One month of ChatGPT Plus for writing, coding, analysis and image creation.",fr:"Un mois de ChatGPT Plus pour l’écriture, la programmation, l’analyse et la création d’images."}},
+{name:"ChatGPT Go — 3 Months",price:3000,cat:"ai",w:"d1",icon:null,mono:"Go",img:"images/10.png",desc:{ar:"خطة ChatGPT Go لمدة 3 أشهر للاستعمال اليومي والكتابة والأسئلة.",en:"ChatGPT Go plan for 3 months, for everyday use, writing and questions.",fr:"Forfait ChatGPT Go pendant 3 mois, pour un usage quotidien, l’écriture et les questions."}},
+{name:"Grok Plus 1 Month",price:2500,cat:"ai",w:"d5",icon:"x",mono:"Gr",img:"images/11.png",desc:{ar:"مساعد Grok للأسئلة والبحث والكتابة لمدة شهر.",en:"The Grok assistant for questions, research and writing for one month.",fr:"L’assistant Grok pour les questions, la recherche et l’écriture pendant un mois."}},
+{name:"CapCut Pro 1M",price:900,cat:"video",w:"full",icon:null,mono:"Cc",img:"images/12.png",desc:{ar:"محرر فيديو احترافي بمؤثرات وقوالب وإزالة خلفية لمدة شهر.",en:"Professional video editor with effects, templates and background removal for one month.",fr:"Éditeur vidéo professionnel avec effets, modèles et suppression d’arrière-plan pendant un mois."}},
+{name:"Claude API",price:800,cat:"ai",w:"included",icon:"anthropic",mono:"Cl",img:"images/13.svg",desc:{ar:"وصول إلى Claude API لدمج نماذج الذكاء الاصطناعي في التطبيقات، ويُؤكَّد مقدار الرصيد في واتساب.",en:"Access to the Claude API to integrate AI models into applications; the credit amount is confirmed on WhatsApp.",fr:"Accès à l’API Claude pour intégrer des modèles d’IA dans des applications ; le montant du crédit est confirmé sur WhatsApp."}},
+{name:"Codex API",price:900,cat:"ai",w:"included",icon:null,mono:"Cx",img:"images/14.svg",desc:{ar:"وصول API لأدوات البرمجة بالذكاء الاصطناعي، ويُؤكَّد مقدار الرصيد في واتساب.",en:"API access for AI coding tools; the credit amount is confirmed on WhatsApp.",fr:"Accès API aux outils de programmation par IA ; le montant du crédit est confirmé sur WhatsApp."}},
+{name:"Microsoft Office 365 E3",price:1200,cat:"productivity",w:"included",icon:null,mono:"365",img:"images/18.png",desc:{ar:"حزمة Office للعمل تشمل Word وExcel وPowerPoint وخدمات Microsoft السحابية.",en:"Office suite for work, including Word, Excel, PowerPoint and Microsoft cloud services.",fr:"Suite Office pour le travail, avec Word, Excel, PowerPoint et les services cloud de Microsoft."}},
+{name:"Zoom Pro",price:1400,cat:"productivity",w:"included",icon:"zoom",mono:"Zm",img:"images/19.svg",desc:{ar:"اجتماعات فيديو احترافية عبر الإنترنت بمزايا Pro.",en:"Professional online video meetings with Pro features.",fr:"Réunions vidéo professionnelles en ligne avec les fonctions Pro."}},
+{name:"iLovePDF Premium 1Yr",price:1000,cat:"productivity",w:"included",icon:"ilovepdf",mono:"PDF",img:"images/21.png",desc:{ar:"أدوات تحويل وتحرير ودمج وضغط ملفات PDF لمدة سنة.",en:"Tools to convert, edit, merge and compress PDF files for one year.",fr:"Outils pour convertir, modifier, fusionner et compresser des fichiers PDF pendant un an."}},
+{name:"Gamma AI — Plus 1M",price:3200,cat:"ai",w:"d25",icon:null,mono:"Ga",img:"images/22.png",desc:{ar:"إنشاء عروض تقديمية ومستندات ومواقع بالذكاء الاصطناعي لمدة شهر.",en:"Create presentations, documents and websites with AI for one month.",fr:"Créez des présentations, des documents et des sites web avec l’IA pendant un mois."}},
+{name:"Replit Core 12m",price:11000,cat:"dev",w:"full",icon:"replit",mono:"Re",img:"images/32.svg",desc:{ar:"برمجة وتشغيل ونشر التطبيقات من المتصفح لمدة 12 شهراً.",en:"Code, run and deploy applications from the browser for 12 months.",fr:"Programmez, exécutez et déployez des applications depuis le navigateur pendant 12 mois."}},
+{name:"Higgsfield Pro 1 year",price:45000,cat:"ai",w:"full",icon:null,mono:"Hf",img:"images/36.png",desc:{ar:"توليد فيديوهات بالذكاء الاصطناعي بحركات كاميرا احترافية لمدة سنة.",en:"Generate AI videos with professional camera movements for one year.",fr:"Générez des vidéos par IA avec des mouvements de caméra professionnels pendant un an."}},
+{name:"Manus Pro 1 Year",price:18000,cat:"ai",w:"full",icon:null,mono:"Ma",img:"images/37.png",desc:{ar:"وكيل ذكاء اصطناعي لتنفيذ مهام البحث والتحليل وإنشاء المحتوى لمدة سنة.",en:"An AI agent for research, analysis and content-creation tasks for one year.",fr:"Un agent IA pour les tâches de recherche, d’analyse et de création de contenu pendant un an."}},
+{name:"YouTube Premium Lite 3 Months",price:1000,cat:"entertainment",w:"included",icon:"youtube",mono:"YT",img:"images/50.svg",desc:{ar:"تجربة YouTube Premium Lite لمدة 3 أشهر بمزايا حسب بلد الحساب.",en:"YouTube Premium Lite trial for 3 months, with features depending on the account country.",fr:"Essai YouTube Premium Lite pendant 3 mois, avec des fonctions selon le pays du compte."}},
+{name:"Gamma Pro 12m",price:12500,cat:"ai",w:"full",icon:null,mono:"Ga",img:"images/52.png",desc:{ar:"إنشاء عروض ومستندات ومواقع بالذكاء الاصطناعي بمزايا Pro لمدة 12 شهراً.",en:"Create presentations, documents and websites with AI and Pro features for 12 months.",fr:"Créez des présentations, des documents et des sites web avec l’IA et les fonctions Pro pendant 12 mois."}},
+{name:"Spotify Premium 3M Account",price:1800,cat:"entertainment",w:"included",icon:"spotify",mono:"Sp",img:"images/57.svg",desc:{ar:"موسيقى وبودكاست Spotify Premium لمدة 3 أشهر.",en:"Spotify Premium music and podcasts for 3 months.",fr:"Musique et podcasts Spotify Premium pendant 3 mois."}},
+{name:"Muse AI — 1 Billion Tokens (NW)",price:500,cat:"ai",w:"noneNW",icon:null,mono:"Mu",img:"images/58.png",desc:{ar:"رصيد توكنز Muse AI كما هو مذكور في اسم المنتج، بدون ضمان.",en:"Muse AI token credit as stated in the product name, with no warranty.",fr:"Crédit de jetons Muse AI tel qu’indiqué dans le nom du produit, sans garantie."}},
+{name:"Coursera Premium 12M",price:2200,cat:"education",w:"included",icon:"coursera",mono:"Co",img:"images/62.jpg",desc:{ar:"دورات جامعية ومهنية عبر الإنترنت لمدة 12 شهراً.",en:"University and professional online courses for 12 months.",fr:"Cours universitaires et professionnels en ligne pendant 12 mois."}},
+{name:"Muse AI — 4 Billion Tokens (NW)",price:600,cat:"ai",w:"noneNW",icon:null,mono:"Mu",img:"images/66.png",desc:{ar:"رصيد توكنز Muse AI كما هو مذكور في اسم المنتج، بدون ضمان.",en:"Muse AI token credit as stated in the product name, with no warranty.",fr:"Crédit de jetons Muse AI tel qu’indiqué dans le nom du produit, sans garantie."}},
+{name:"Muse AI — 30 Billion Tokens (NW)",price:1000,cat:"ai",w:"noneNW",icon:null,mono:"Mu",img:"images/67.png",desc:{ar:"رصيد توكنز Muse AI كما هو مذكور في اسم المنتج، بدون ضمان.",en:"Muse AI token credit as stated in the product name, with no warranty.",fr:"Crédit de jetons Muse AI tel qu’indiqué dans le nom du produit, sans garantie."}},
+{name:"PRIME VIDEO 6M",price:1500,cat:"entertainment",w:"d30",icon:null,mono:"PV",img:"images/68.png",desc:{ar:"مشاهدة الأفلام والمسلسلات على Prime Video لمدة 6 أشهر.",en:"Watch movies and series on Prime Video for 6 months.",fr:"Regardez des films et des séries sur Prime Video pendant 6 mois."}},{name:"Snapchat Plus 12M",price:2500,cat:"entertainment",w:"included",icon:null,mono:"SC",img:"images/69.jpg",desc:{ar:"اشتراك Snapchat Plus لمدة عام، بمزايا إضافية وتخصيص أكثر لتجربة سناب شات.",en:"Snapchat Plus subscription for one year, with extra features and more customisation for your Snapchat experience.",fr:"Abonnement Snapchat Plus pendant un an, avec des fonctions supplémentaires et plus de personnalisation de votre expérience Snapchat."}}
+];
+
+let lang=localStorage.getItem("store-lang");
+if(!UI[lang])lang="ar";
+let activeCat="all",query="";
+let cart=[];
+try{cart=JSON.parse(localStorage.getItem("nova-cart")||"[]").filter(n=>PRODUCTS.some(p=>p.name===n))}catch(e){cart=[]}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function fmtPrice(n){return n.toLocaleString("en-US")}
+function waMessage(p){
+ const price=fmtPrice(p.price),w=WARRANTY[p.w].msg[lang];
+ if(lang==="ar")return `السلام عليكم 👋\nحاب نطلب: ${p.name}\nالسعر: ${price} دج\nالضمان: ${w}\nأكدلي التوفر وطريقة الدفع من فضلك.`;
+ if(lang==="fr")return `Bonjour 👋\nJe souhaite commander : ${p.name}\nPrix : ${price} DZD\nGarantie : ${w}\nVeuillez confirmer la disponibilité et le mode de paiement, s’il vous plaît.`;
+ return `Hello 👋\nI would like to order: ${p.name}\nPrice: ${price} DZD\nWarranty: ${w}\nPlease confirm availability and the payment method.`;
+}
+function waUrl(text){return "https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(text)}
+let pendingOrderText="";
+function copyText(text){
+ try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).catch(()=>{});return}}catch(e){}
+ try{const ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove()}catch(e){}
+}
+function openOrderSheet(text){window.open(waUrl(text),"_blank","noopener")}
+function closeOrderSheet(){$("orderSheet").hidden=true}
+let toastTimer;
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2200)}
+function saveCart(){localStorage.setItem("nova-cart",JSON.stringify(cart));renderCartBadge()}
+function renderCartBadge(){
+ $("cartBtn").innerHTML=ICONS.cart+(cart.length?`<span class="badge">${cart.length}</span>`:"");
+ const navBadge=$("navCartBadge");if(navBadge)navBadge.textContent=cart.length||"";
+}
+function openCart(){
+ if(!cart.length){toast(UI[lang].cartEmpty);document.getElementById("products").scrollIntoView({behavior:"smooth"});return}
+ const items=cart.map(n=>PRODUCTS.find(p=>p.name===n)).filter(Boolean);
+ const lines=items.map(p=>"- "+p.name+" : "+fmtPrice(p.price)+(lang==="ar"?" دج":" DZD")).join("\n");
+ const total=fmtPrice(items.reduce((s,p)=>s+p.price,0));
+ openOrderSheet(UI[lang].cartMsg(lines,total));
+}
+const FEATURED=["ChatGPT Plus 1M (PIX--Visa card)","CapCut Pro 1M","Snapchat Plus 12M","Spotify Premium 3M Account","Gemini PLUS 12M (Need card)","YouTube Premium Lite 3 Months","PRIME VIDEO 6M","ChatGPT Go — 3 Months","ChatGPT Plus (Apple Pay) (iCloud)","Coursera Premium 12M"];
+const BESTSELLERS=new Set(["ChatGPT Plus 1M (PIX--Visa card)","CapCut Pro 1M","Snapchat Plus 12M"]);
+PRODUCTS.sort((a,b)=>{const ia=FEATURED.indexOf(a.name),ib=FEATURED.indexOf(b.name);return (ia<0?99:ia)-(ib<0?99:ib)});
+function renderCats(){
+ const keys=["all",...Object.keys(CATS).filter(k=>PRODUCTS.some(p=>p.cat===k))];
+ $("cats").innerHTML=keys.map(k=>`<button type="button" class="catcard" data-cat="${k}" aria-pressed="${activeCat===k}" style="color:${CAT_COLORS[k]}">${ICONS[CAT_ICONS[k]]}<span style="color:var(--text)">${k==="all"?esc(UI[lang].all):esc(CATS[k][lang])}</span></button>`).join("");
+ document.querySelectorAll("[data-cat]").forEach(b=>b.addEventListener("click",()=>{activeCat=b.dataset.cat;renderCats();renderGrid();document.getElementById("products").scrollIntoView({behavior:"smooth"})}));
+}
+function renderGrid(){
+ const q=query.trim().toLowerCase();
+ const list=PRODUCTS.filter(p=>(activeCat==="all"||p.cat===activeCat)&&(!q||(p.name+" "+p.desc.en+" "+p.desc.fr+" "+p.desc.ar+" "+CATS[p.cat].en+" "+CATS[p.cat].fr+" "+CATS[p.cat].ar).toLowerCase().includes(q)));
+ $("count").textContent=UI[lang].count(list.length);
+ if(!list.length){$("grid").innerHTML=`<div class="empty">${esc(UI[lang].empty)}</div>`;return}
+ $("grid").innerHTML=list.map(p=>{
+  const inCart=cart.includes(p.name);
+  return `<article class="card"><div class="tile">${BESTSELLERS.has(p.name)?`<span class="bestseller">${esc(UI[lang].bestseller)}</span>`:""}<a href="#p/${encodeURIComponent(p.name)}" aria-label="${esc(UI[lang].details)}: ${esc(p.name)}"><img src="${p.img}" alt="${esc(p.name)}" loading="lazy"></a></div><div class="body">
+   <div class="cat">${esc(CATS[p.cat][lang])}</div><h3><a href="#p/${encodeURIComponent(p.name)}">${esc(p.name)}</a></h3><p class="desc">${esc(p.desc[lang])}</p>
+   <span class="warranty">${ICONS.shield}${esc(UI[lang].warranty)}: ${esc(WARRANTY[p.w].msg[lang])}</span>
+   <div class="row"><div class="price">${fmtPrice(p.price)} <small>${lang==="ar"?"دج":"DZD"}</small></div>
+   <div class="actions"><button type="button" class="addcart" data-add="${esc(p.name)}" aria-pressed="${inCart}" aria-label="Cart: ${esc(p.name)}">${ICONS.cart}</button>
+   <button type="button" class="buy" data-buy="${esc(p.name)}" aria-label="${esc(UI[lang].buy)}: ${esc(p.name)}">${esc(UI[lang].buy)}</button></div></div>
+   <a class="detailsbtn" href="#p/${encodeURIComponent(p.name)}">${esc(UI[lang].details)}</a>
+  </div></article>`;
+ }).join("");
+ document.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()=>{
+  const name=b.dataset.add;
+  if(cart.includes(name)){cart=cart.filter(n=>n!==name);toast(UI[lang].removed)}else{cart.push(name);toast(UI[lang].added)}
+  saveCart();renderGrid();
+ }));
+ document.querySelectorAll("[data-buy]").forEach(b=>b.addEventListener("click",()=>{
+  const p=PRODUCTS.find(x=>x.name===b.dataset.buy);
+  if(p)openOrderSheet(waMessage(p));
+ }));
+}
+function renderDetail(p){
+ const inCart=cart.includes(p.name);
+ $("detail").innerHTML=
+  `<button type="button" class="backbtn" id="backBtn">${lang==="ar"?"›":"‹"} ${esc(UI[lang].back)}</button>
+   <div class="detail-grid">
+    <div class="detail-img">${BESTSELLERS.has(p.name)?`<span class="bestseller">${esc(UI[lang].bestseller)}</span>`:""}<img src="${p.img}" alt="${esc(p.name)}"></div>
+    <div class="detail-info">
+     <div class="cat">${esc(CATS[p.cat][lang])}</div>
+     <h2>${esc(p.name)}</h2>
+     <p class="detail-desc">${esc(p.desc[lang])}</p>
+     <div class="detail-box">
+      <div class="line"><span class="k">${esc(UI[lang].warranty)}</span><span class="v">${esc(WARRANTY[p.w][lang])}</span></div>
+      <div class="line"><span class="k">${esc(UI[lang].category)}</span><span class="v">${esc(CATS[p.cat][lang])}</span></div>
+      <div class="line"><span class="k">${esc(UI[lang].buy)}</span><span class="detail-price">${fmtPrice(p.price)} <small>${lang==="ar"?"دج":"DZD"}</small></span></div>
+     </div>
+     <div class="detail-actions">
+      <button type="button" class="addcart" id="detailAdd" aria-pressed="${inCart}" aria-label="Cart: ${esc(p.name)}">${ICONS.cart}</button>
+      <button type="button" class="buy" id="detailBuy">${esc(UI[lang].buy)}</button>
+     </div>
+     <div class="trust" style="grid-template-columns:repeat(3,1fr);margin:4px 0 0">${UI[lang].trust.map((s,i)=>`<span>${ICONS[["bolt","shield","headset"][i]]}${esc(s)}</span>`).join("")}</div>
+    </div>
+   </div>`;
+ $("backBtn").addEventListener("click",()=>{location.hash="";});
+ $("detailBuy").addEventListener("click",()=>openOrderSheet(waMessage(p)));
+ $("detailAdd").addEventListener("click",()=>{
+  if(cart.includes(p.name)){cart=cart.filter(n=>n!==p.name);toast(UI[lang].removed)}else{cart.push(p.name);toast(UI[lang].added)}
+  saveCart();renderDetail(p);renderGrid();
+ });
+}
+function route(){
+ const m=location.hash.match(/^#p\/(.+)$/);
+ if(m){
+  const p=PRODUCTS.find(x=>x.name===decodeURIComponent(m[1]));
+  if(p){document.body.classList.add("detail-open");renderDetail(p);window.scrollTo({top:0});return}
+ }
+ document.body.classList.remove("detail-open");
+}
+window.addEventListener("hashchange",route);
+function renderNav(){
+ const t=UI[lang];
+ $("bottomnav").innerHTML=
+  `<button type="button" class="active" data-nav="home">${ICONS.home}${esc(t.nav[0])}</button>`+
+  `<button type="button" data-nav="cats">${ICONS.grid}${esc(t.nav[1])}</button>`+
+  `<button type="button" data-nav="search">${ICONS.search}${esc(t.nav[2])}</button>`+
+  `<button type="button" data-nav="cart">${ICONS.cart}<span class="badge" id="navCartBadge"></span>${esc(t.nav[3])}</button>`+
+  `<button type="button" data-nav="contact">${ICONS.chat}${esc(t.nav[4])}</button>`;
+ document.querySelectorAll("[data-nav]").forEach(b=>b.addEventListener("click",()=>{
+  const a=b.dataset.nav;
+  if(a==="home")window.scrollTo({top:0,behavior:"smooth"});
+  if(a==="cats")document.getElementById("categories").scrollIntoView({behavior:"smooth"});
+  if(a==="search"){document.getElementById("products").scrollIntoView({behavior:"smooth"});setTimeout(()=>$("search").focus(),450)}
+  if(a==="cart")openCart();
+  if(a==="contact")openOrderSheet(t.hello);
+ }));
+ renderCartBadge();
+}
+function render(){
+ const t=UI[lang];
+ document.documentElement.lang=lang;
+ document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ document.title="Nova Store";
+ $("tagline").textContent=t.tagline;
+$("subtitle").textContent=t.subtitle;
+ $("cta").innerHTML=esc(t.cta)+(lang==="ar"?" ‹":" ›");
+
+ $("services").innerHTML=t.services.map((s,i)=>`<span>${ICONS[["chip","code","film","phone"][i]]}${esc(s)}</span>`).join("");
+ $("trust").innerHTML=t.trust.map((s,i)=>`<span>${ICONS[["bolt","shield","headset"][i]]}${esc(s)}</span>`).join("");
+ $("slogan").innerHTML=ICONS.heart+"<span>"+esc(t.slogan)+"</span>";
+ $("catsTitle").textContent=t.catsTitle;$("productsTitle").textContent=t.productsTitle;
+ $("showAllCats").textContent=t.showAll;$("showAllProducts").textContent=t.showAll;
+ $("faqTitle").textContent=t.faqTitle;
+ $("faqList").innerHTML=t.faq.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join("");
+ $("search").placeholder=t.search;$("searchLabel").textContent=t.search;$("footer").textContent=t.footer;
+ document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===lang)));
+ renderCats();renderGrid();renderNav();route();
+}
+$("menuBtn").innerHTML=ICONS.menu;$("searchBtn").innerHTML=ICONS.search;
+document.querySelectorAll("[data-icon]").forEach(el=>el.innerHTML=ICONS[el.dataset.icon]);
+$("menuBtn").addEventListener("click",()=>document.getElementById("categories").scrollIntoView({behavior:"smooth"}));
+$("searchBtn").addEventListener("click",()=>{document.getElementById("products").scrollIntoView({behavior:"smooth"});setTimeout(()=>$("search").focus(),450)});
+$("cartBtn").addEventListener("click",openCart);
+$("brandLink").addEventListener("click",e=>{e.preventDefault();window.scrollTo({top:0,behavior:"smooth"})});
+function showAll(){activeCat="all";query="";$("search").value="";renderCats();renderGrid()}
+$("showAllCats").addEventListener("click",()=>{showAll();document.getElementById("products").scrollIntoView({behavior:"smooth"})});
+$("showAllProducts").addEventListener("click",showAll);
+document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>{lang=b.dataset.lang;localStorage.setItem("store-lang",lang);render()}));
+$("search").addEventListener("input",e=>{query=e.target.value;renderGrid()});
+$("orderWhatsApp").addEventListener("click",()=>{window.open(waUrl(pendingOrderText),"_blank","noopener");closeOrderSheet()});
+$("orderCancel").addEventListener("click",closeOrderSheet);
+$("orderSheet").addEventListener("click",e=>{if(e.target===$("orderSheet"))closeOrderSheet()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeOrderSheet()});
+render();
+</script>
+
+<script>
+(function(){
+ try{
+  if(location.search.includes("owner=1")){localStorage.setItem("nova-owner","1");return}
+  if(localStorage.getItem("nova-owner")==="1")return;
+  if(sessionStorage.getItem("nova-visit-sent")==="1")return;
+  sessionStorage.setItem("nova-visit-sent","1");
+  var lang=localStorage.getItem("store-lang")||"ar";
+  var ref=document.referrer?new URL(document.referrer).hostname:"مباشر";
+  var page=location.hash.startsWith("#p/")?decodeURIComponent(location.hash.slice(3)):"الصفحة الرئيسية";
+  var who=new URLSearchParams(location.search).get("ref");
+  fetch("/api/visit?ref="+encodeURIComponent(who||"")+"&page="+encodeURIComponent(page)+"&lang="+encodeURIComponent(lang)+"&source="+encodeURIComponent(ref),{keepalive:true}).catch(function(){});
+ }catch(e){}
+})();
+</script>
+
+
+<script>
+(function(){
+ var audio=document.getElementById("voiceAudio"),btn=document.getElementById("voicePlay"),
+     wave=document.getElementById("voiceWave"),time=document.getElementById("voiceTime");
+ if(!audio||!btn||!wave)return;
+ var heights=[10,16,8,20,13,22,9,17,12,21,7,15,19,10,14,22,8,16,11,20,9,13,18,7,15,21,10,17,12,8,19,14,22,9,16,11,20,13,7,18];
+ heights.forEach(function(h){var s=document.createElement("span");s.style.height=h+"px";wave.appendChild(s)});
+ var bars=wave.children;
+ function fmt(t){if(!isFinite(t))t=0;var m=Math.floor(t/60),s=Math.floor(t%60);return m+":"+(s<10?"0":"")+s}
+ function paint(){
+  var d=audio.duration||14.47,p=audio.currentTime/d;
+  time.textContent=fmt(audio.currentTime)+" / "+fmt(d);
+  for(var i=0;i<bars.length;i++)bars[i].className=(i/bars.length<=p&&audio.currentTime>0)?"on":"";
+  btn.textContent=audio.paused?"▶":"❚❚";
+ }
+ btn.addEventListener("click",function(){if(audio.paused)audio.play();else audio.pause()});
+ wave.addEventListener("click",function(e){
+  var r=wave.getBoundingClientRect(),p=(e.clientX-r.left)/r.width;
+  if(document.documentElement.dir==="rtl")p=1-p;
+  audio.currentTime=Math.max(0,Math.min(1,p))*(audio.duration||14.47);paint();
+ });
+ audio.addEventListener("timeupdate",paint);
+ audio.addEventListener("play",paint);audio.addEventListener("pause",paint);
+ audio.addEventListener("loadedmetadata",paint);
+ audio.addEventListener("ended",function(){audio.currentTime=0;paint()});
+ paint();
+})();
+</script>
+</body>
+</html>
