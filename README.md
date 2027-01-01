@@ -1,3 +1,5 @@
+![Nova Store](nova-store-preview.webp)
+
 # Nova Store
 
 Digital-products store for the Algerian market, built and run by Hachemi Ben Bekkar.
